@@ -12,9 +12,14 @@ import cors from 'cors'
 
 const app = express();
 const PORT = process.env.PORT || 3001;
+
+// setup cors options with origins
+let corsOptions = {
+  origin: process.env.CLIENT_ORIGIN
+}
  
 // configure cors as a middleware
-app.use(cors({ origin: 'http://localhost:5173' }))
+app.use(cors(corsOptions))
 app.use(express.json());
 
 app.get('/test', (req, res) => {
